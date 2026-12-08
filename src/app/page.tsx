@@ -65,6 +65,17 @@ export default function Home() {
   ];
   const featured: FeaturedWork[] = [
     {
+      title: "Sleektyne Home Services",
+      tech: "Next.js · TypeScript · Tailwind CSS · Leaflet",
+      description:
+        "A fast, accessible website for a plumbing and heating business. A postcode checker tells customers if they're covered, and the homepage search opens a quote form already filled in.",
+      image: "/images/sleektyne.png",
+      alt: "Sleektyne homepage hero: the heading “Plumbing & Heating Engineers across Northumberland and Tyneside” on a deep blue panel, with a service dropdown, a postcode box and a yellow Search button, quick links for four services, and a white radiator on the right.",
+      caseStudy: "/projects#sleektyne",
+      github: "https://github.com/ifeanyiukiwe/sleektyne",
+      liveSite: "https://sleektyne.vercel.app",
+    },
+    {
       title: "Redaction Assistant",
       tech: "Python · FastAPI · pytest · Next.js · TypeScript · Tailwind · GitHub Actions",
       description:

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 const sections = [
+  { id: "sleektyne", label: "Sleektyne" },
   { id: "redaction-assistant", label: "Redaction Assistant" },
   { id: "webaudit", label: "WebAudit" },
   { id: "north-east-places", label: "North East Places" },
@@ -30,6 +31,27 @@ type CaseStudy = {
   learnt: string;
 };
 const caseStudies: CaseStudy[] = [
+  {
+    id: "sleektyne",
+    title: "Sleektyne: website for a local trades business",
+    stack:
+      "Next.js · React · TypeScript · Tailwind CSS · Leaflet · OpenStreetMap · Vercel",
+    summary:
+      "A website for a fictional plumbing and heating business in Northumberland and Tyneside, built to turn visitors into quote requests. It scores 100 for Accessibility, Best Practices and SEO in Lighthouse, and the mid-90s for Performance on mobile.",
+    github: "https://github.com/ifeanyiukiwe/sleektyne",
+    liveSite: "https://sleektyne.vercel.app",
+    image: "/images/sleektyne-postcode-checker.png",
+    alt: "Sleektyne postcode checker: the postcode NE2 1AE entered, a green message saying “Great news, we cover NE2, including Jesmond”, and the Newcastle region card highlighted with a “Your area” badge and Jesmond filled in blue among the town names.",
+    problem:
+      "Trades customers arrive with two questions: do you cover my area, and how much will it cost? They are often on a phone, sometimes in an emergency, and leave if the answers are hard to find.",
+    built:
+      "A Next.js site with a postcode checker that validates UK postcodes and matches the district to the towns covered, across three tiers: covered, extended and outside. The homepage search and service cards open the quote form already filled in, and the form uses GOV.UK-style error messages linked to each field.",
+    decision:
+      "I stored postcode districts at town level instead of region level, so a district shared by two towns, like NE12 for Killingworth and Longbenton, matches both without duplicating data. All the business content lives in one data file, so it could move to a CMS or API later without changing the components.",
+    // CHECK: rewrite this in your own words. You'll be asked about it at interview.
+    learnt:
+      "Lighthouse showed a Total Blocking Time of 1,200 ms. I traced it to the footer map loading on page load, and lazy-loaded it with IntersectionObserver so it only loads as the visitor scrolls near it. Blocking time dropped below 100 ms and Performance went from 75 to the mid-90s. Now I measure before I optimise.",
+  },
   {
     id: "redaction-assistant",
     title: "Redaction Assistant: finding personal data before release",
@@ -133,7 +155,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
-        eyebrow="CASE STUDIES · 5 PROJECTS"
+        eyebrow="CASE STUDIES · 6 PROJECTS"
         title="Projects I've designed and built"
         intro="From an accessibility auditing tool that became my MSc research to a tested SvelteKit map application. Each case study covers the problem, what I built, a decision I made and what I learnt."
       >
